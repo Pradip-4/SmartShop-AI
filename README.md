@@ -2,8 +2,8 @@
 
 Smart billing, inventory and AI demand forecasting for small shops. MSc IT project.
 
-**Live app:** https://YOUR-APP.vercel.app  
-**API:** https://YOUR-API.onrender.com
+**Live app:** https://smart-shop-ai-tawny.vercel.app  
+**API:** https://shopsmart-ai-api.onrender.com
 
 ## What it does
 

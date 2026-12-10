@@ -1,14 +1,22 @@
+const Counter = require("../models/Counter");
 
-const generateBillNumber = () => {
-  const date = new Date();
+// Today's date in India, as YYYYMMDD
+const today = () =>
+  new Date()
+    .toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" })
+    .replaceAll("-", "");
 
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
+// Example result: SS-20261207-0001 (the number restarts each day, per shop)
+async function generateBillNumber(shopId, session) {
+  const day = today();
 
-  const randomNumber = Math.floor(1000 + Math.random() * 9000);
+  const counter = await Counter.findOneAndUpdate(
+    { _id: `bill:${shopId}:${day}` },
+    { $inc: { seq: 1 } },
+    { upsert: true, returnDocument: "after", session }
+  );
 
-  return `BILL-${year}${month}${day}-${randomNumber}`;
-};
+  return `SS-${day}-${String(counter.seq).padStart(4, "0")}`;
+}
 
 module.exports = generateBillNumber;

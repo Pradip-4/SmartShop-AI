@@ -1,0 +1,35 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "seed:admin": "node scripts/createAdmin.js",
+    "seed:sales": "node scripts/seedSales.js",
+    "test": "node --test tests/unit/forecastMetrics.test.js tests/unit/billing.test.js tests/unit/dateRange.test.js",
+    "test:api": "node --test tests/integration/api.test.js",
+    "test:cleanup": "node scripts/cleanupTestData.js",
+    "postman": "node scripts/makePostmanCollection.js",
+    "evaluate:forecast": "node scripts/evaluateForecast.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "express-validator": "^7.3.2",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
